@@ -1,63 +1,51 @@
 export const projectsData = [
-    {
-        id: 1,
-        title: "StudioMart 2.0",
-        type: "Professional",
-        category: "Business CRM Platform",
-        icon: "📱",
-        tags: ["Flutter", ".NET Web API", "PostgreSQL",],
-        description: "A comprehensive business-centric CRM solution designed to manage the entire client lifecycle and service bookings.",
-        impact: [
-            "Empowers businesses with automated client management and secure payment processing.",
-            "Engineered for high scalability to handle growing user bases and concurrent bookings.",
-            "Significantly reduces administrative overhead through intuitive digital workflows."
-        ],
-        color: "#00C853"
-    },
-    {
-        id: 2,
-        title: "Max-E Online Exam Portal",
-        type: "Professional",
-        category: "Enterprise Education Platform",
-        icon: "📝",
-        tags: ["ReactJS", ".NET Core"],
-        description: "A robust and secure online examination system built for scalable educational assessment and proctoring.",
-        impact: [
-            "Provides a bulletproof secure environment for large-scale candidate evaluations.",
-            "Highly reliable architecture ensuring zero downtime during critical examination hours.",
-            "Scalable candidate registration and scheduling modules for institutional use."
-        ],
-        color: "#00C853"
-    },
-    {
-        id: 3,
-        title: "Students Material Portal",
-        type: "Academic",
-        category: "Learning Management System",
-        icon: "📚",
-        tags: ["React", ".NET Core", "SQL Server"],
-        description: "An academic resource sharing platform designed to streamline student access to learning materials.",
-        impact: [
-            "Simplified academic resource discovery for students and educators.",
-            "Implemented modular system design for easy maintenance and feature expansion.",
-            "Focused on clean UI/UX to enhance student engagement with educational content."
-        ],
-        color: "#00C853"
-    },
-    {
-        id: 4,
-        title: "Ticket Reduction Analytics",
-        type: "Research",
-        category: "Data Science Project",
-        icon: "📉",
-        tags: ["Python", "Data Analytics", "Predictive Modeling"],
-        description: "A research-driven analytics project aimed at optimizing business support through data-backed ticket reduction strategies.",
-        impact: [
-            "Identified key patterns in support queries to propose effective reduction strategies.",
-            "Developed predictive models to forecast support load and optimize resource allocation.",
-            "Focused on improving business efficiency through actionable data-driven insights."
-        ],
-        color: "#00C853"
-    }
+  {
+    id: 'studiomart',
+    title: 'StudioMart 2.0',
+    category: 'Photography business management',
+    context: 'Professional · Vaanam Technologies',
+    role: 'Mobile & Backend Developer',
+    featured: true,
+    metric: { value: '2,500+', label: 'users in production' },
+    description:
+      'A production app that runs the day-to-day of photography businesses, from the first customer enquiry to the final invoice.',
+    highlights: [
+      'Built the customer, booking, quotation, order, invoice and report modules.',
+      'Implemented the Flutter app, the .NET Web API endpoints and the PostgreSQL data layer.',
+    ],
+    modules: ['Customers', 'Bookings', 'Quotations', 'Orders', 'Invoices', 'Reports'],
+    stack: ['Flutter', '.NET Web API', 'PostgreSQL', 'Git'],
+  },
+  {
+    id: 'exam-portal',
+    title: 'Max-E Online Exam Portal',
+    category: 'Online examination platform',
+    context: 'Professional · Vaanam Technologies',
+    role: 'React Developer',
+    featured: false,
+    metric: { value: '500+', label: 'concurrent students' },
+    description:
+      'A web platform for conducting online examinations for large groups of students at the same time.',
+    highlights: [
+      'Built responsive React interfaces for the online examination experience.',
+      'Integrated the React front end with .NET Web API services backed by SQL Server.',
+    ],
+    stack: ['React.js', '.NET Web API', 'SQL Server', 'Git'],
+  },
+  {
+    id: 'material-portal',
+    title: 'Student Material Portal',
+    category: 'Academic resource sharing',
+    context: 'Academic project',
+    role: 'Full-Stack Developer',
+    featured: false,
+    metric: { value: '300+', label: 'students served' },
+    description:
+      'A web application for securely uploading and downloading study materials.',
+    highlights: [
+      'Configured authentication, file management and SQL Server integration for secure access.',
+      'Built the server side in ASP.NET MVC and C#, with a responsive Bootstrap front end.',
+    ],
+    stack: ['ASP.NET MVC', 'C#', 'SQL Server', 'JavaScript', 'Bootstrap'],
+  },
 ];
-

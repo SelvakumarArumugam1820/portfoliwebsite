@@ -1,115 +1,59 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { GraduationCap, BadgeCheck } from 'lucide-react';
+import SectionTitle from '../../components/SectionTitle/SectionTitle';
+import Reveal from '../../components/Reveal/Reveal';
+import { educationData } from '../../data/educationData';
+import { profileData } from '../../data/profileData';
 import styles from './Education.module.css';
-import { fadeIn, staggerContainer } from '../../animations/framerConfig';
 
-const educationData = [
-    {
-        degree: "Master of Computer Applications (MCA)",
-        school: "Dhanalakshmi Srinivasan Engineering College, Perambalur",
-        period: "2023 – 2025",
-        grade: "CGPA: 8.1",
-        icon: "🎓"
-    },
-    {
-        degree: "Bachelor of Computer Applications (BCA)",
-        school: "National College, Tiruchirappalli",
-        period: "2020 – 2023",
-        grade: "CGPA: 7.8",
-        icon: "📜"
-    },
-    {
-        degree: "HSC & SSLC",
-        school: "Theakesar Alai Higher Secondary School",
-        period: "Manapparai, Trichy",
-        grade: "",
-        icon: "🏫"
-    }
-];
+const EducationSection = () => (
+    <section className="section" id="education" aria-labelledby="education-title">
+        <div className="container">
+            <SectionTitle
+                id="education-title"
+                index="05"
+                eyebrow="Education & Certifications"
+                title={<>Foundations and <span className="serif">ongoing</span> learning.</>}
+            />
 
-const Education = () => {
-    return (
-        <section className={`${styles.education} education alternate-bg`} id="education">
-            <div className="section-container">
-                <motion.div
-                    variants={fadeIn('right', 'spring', 0.2, 1)}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true }}
-                    className={styles.header}
-                >
-                    <p className={styles.preTitle}>Academic Background</p>
-                    <h2 className={styles.title}>Education <span>History.</span></h2>
-                </motion.div>
-
-                <motion.div
-                    variants={staggerContainer(0.1, 0)}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true }}
-                    className={styles.content}
-                >
-                    <div className={styles.mainGrid}>
-                        {/* Primary Card - MCA */}
-                        <motion.div
-                            variants={fadeIn('up', 'spring', 0.1, 1)}
-                            className={`${styles.card} ${styles.primaryCard}`}
-                        >
-                            <div className={styles.cardHeader}>
-                                <span className={styles.icon}>{educationData[0].icon}</span>
-                                <div className={styles.mainInfo}>
-                                    <h3 className={styles.primaryTitle}>{educationData[0].degree}</h3>
-                                    <p className={styles.school}>{educationData[0].school}</p>
-                                </div>
+            <div className={styles.layout}>
+                <Reveal group staggerBy={0.12} as="ul" className={styles.degrees}>
+                    {educationData.map((ed) => (
+                        <Reveal.Item as="li" key={ed.id} className={styles.degree}>
+                            <div className={styles.degreeHead}>
+                                <span className={styles.short}>{ed.short}</span>
+                                <span className={styles.period}>{ed.period}</span>
                             </div>
-                            <div className={styles.details}>
-                                <span className={styles.period}>🗓️ {educationData[0].period}</span>
-                                <span className={styles.gradeBadge}>{educationData[0].grade}</span>
-                            </div>
-                        </motion.div>
+                            <h3>{ed.degree}</h3>
+                            <p className={styles.school}>
+                                {ed.institution}
+                                <span>{ed.university} · {ed.location}</span>
+                            </p>
+                            <p className={styles.score}>
+                                <span>CGPA</span>
+                                <strong>{ed.score}</strong>
+                            </p>
+                            <GraduationCap className={styles.watermark} aria-hidden="true" />
+                        </Reveal.Item>
+                    ))}
+                </Reveal>
 
-                        {/* Secondary Card - BCA */}
-                        <motion.div
-                            variants={fadeIn('up', 'spring', 0.2, 1)}
-                            className={`${styles.card} ${styles.secondaryCard}`}
-                        >
-                            <div className={styles.cardHeader}>
-                                <span className={styles.icon}>{educationData[1].icon}</span>
-                                <div className={styles.mainInfo}>
-                                    <h3 className={styles.secondaryTitle}>{educationData[1].degree}</h3>
-                                    <p className={styles.school}>{educationData[1].school}</p>
-                                </div>
-                            </div>
-                            <div className={styles.details}>
-                                <span className={styles.period}>🗓️ {educationData[1].period}</span>
-                                <span className={styles.gradeBadge}>{educationData[1].grade}</span>
-                            </div>
-                        </motion.div>
-                    </div>
-
-                    {/* Minimal Block - HSC & SSLC */}
-                    {/* Secondary Card - HSC & SSLC */}
-                    <motion.div
-                        variants={fadeIn('up', 'spring', 0.3, 1)}
-                        className={`${styles.card} ${styles.secondaryCard}`}
-                    >
-                        <div className={styles.cardHeader}>
-                            <span className={styles.icon}>{educationData[2].icon}</span>
-                            <div className={styles.mainInfo}>
-                                <h3 className={styles.secondaryTitle}>{educationData[2].degree}</h3>
-                                <p className={styles.school}>{educationData[2].school}</p>
-                            </div>
-                        </div>
-
-                        <div className={styles.details}>
-                            <span className={styles.period}>📍 {educationData[2].period}</span>
-                        </div>
-                    </motion.div>
-                </motion.div>
+                <Reveal as="aside" delay={0.15} className={styles.certs} aria-labelledby="certs-title">
+                    <h3 id="certs-title" className={styles.certsTitle}>Certifications</h3>
+                    <ul>
+                        {profileData.certifications.map((c) => (
+                            <li key={c.name} className={styles.cert}>
+                                <span className={styles.certIcon} aria-hidden="true"><BadgeCheck /></span>
+                                <span>
+                                    <strong>{c.name}</strong>
+                                    <small>{c.issuer}</small>
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                </Reveal>
             </div>
-        </section>
-    );
-};
+        </div>
+    </section>
+);
 
-
-export default Education;
+export default EducationSection;

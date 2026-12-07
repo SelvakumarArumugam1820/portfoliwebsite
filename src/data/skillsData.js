@@ -1,41 +1,61 @@
-import { BsBootstrap } from "react-icons/bs";
+import {
+  SiFlutter, SiDart, SiDotnet, SiReact, SiPostgresql, SiGit, SiGithub, SiPostman,
+  SiFirebase, SiAndroidstudio, SiFigma, SiJavascript, SiPython, SiHtml5, SiCss3,
+} from 'react-icons/si';
+import { TbBrandCSharp, TbBrandVisualStudio, TbBrandVscode, TbSql } from 'react-icons/tb';
+import { DiMsqlServer } from 'react-icons/di';
 
-export const skillsData = [
-    // Frontend
-    { name: "Flutter", level: 80, category: "Frontend" },
-    { name: "Dart", level: 80, category: "Frontend" },
-    { name: "HTML5", level: 85, category: "Frontend" },
-    { name: "CSS3", level: 85, category: "Frontend" },
-    { name: "Bootstrap", level: 85, category: "Frontend" },
-    { name: "JavaScript", level: 60, category: "Frontend" },
-    { name: "ReactJS", level: 60, category: "Frontend" },
-
-    // Backend
-    { name: ".NET Web API", level: 70, category: "Backend" },
-    { name: "C#", level: 75, category: "Backend" },
-    { name: "ASP.NET MVC", level: 70, category: "Backend" },
-    { name: "Python", level: 75, category: "Backend" },
-
-    // Database
-    { name: "PostgreSQL", level: 70, category: "Database" },
-    { name: "SQL", level: 75, category: "Database" },
-    { name: "MySQL", level: 70, category: "Database" },
-
-    // Tools
-    { name: "VS Code", level: 75, category: "Tools" },
-    { name: "Visual Studio 2022", level: 75, category: "Tools" },
-    { name: "Postman", level: 70, category: "Tools" },
-    { name: "Git", level: 70, category: "Tools" },
-    { name: "Azure", level: 60, category: "Tools" },
-    { name: "AntiGravity", level: 75, category: "Tools" },
-
-    // Other
-    { name: "UI Implementation", level: 75, category: "Other" },
-    { name: "Responsive Design", level: 80, category: "Other" },
-    { name: "Team Collaboration", level: 75, category: "Other" },
-    { name: "AI Prompt Engineering", level: 60, category: "Other" },
-
-    // Design Tools
-    { name: "Figma", level: 75, category: "Design Tools" },
-    { name: "Adobe Photoshop", level: 70, category: "Design Tools" }
+// Grouping and contents mirror the "Technical Skills" section of the resume.
+export const skillGroups = [
+  {
+    id: 'mobile',
+    title: 'Mobile & Frontend',
+    blurb: 'Cross-platform apps and responsive web interfaces.',
+    skills: [
+      { name: 'Flutter', icon: SiFlutter, primary: true },
+      { name: 'Dart', icon: SiDart, primary: true },
+      { name: 'React', icon: SiReact },
+      { name: 'JavaScript', icon: SiJavascript },
+      { name: 'HTML', icon: SiHtml5 },
+      { name: 'CSS', icon: SiCss3 },
+    ],
+  },
+  {
+    id: 'backend',
+    title: 'Backend & APIs',
+    blurb: 'Service layers and REST APIs on the .NET platform.',
+    skills: [
+      { name: 'C#', icon: TbBrandCSharp, primary: true },
+      { name: 'ASP.NET Core', icon: SiDotnet, primary: true },
+      { name: '.NET', icon: SiDotnet },
+      { name: 'Python', icon: SiPython },
+    ],
+  },
+  {
+    id: 'data',
+    title: 'Databases',
+    blurb: 'Relational data modelling and query optimization.',
+    skills: [
+      { name: 'PostgreSQL', icon: SiPostgresql, primary: true },
+      { name: 'SQL Server', icon: DiMsqlServer, primary: true },
+      { name: 'SQL', icon: TbSql },
+    ],
+  },
+  {
+    id: 'tools',
+    title: 'Tools & Design',
+    blurb: 'The everyday toolkit for building, testing and shipping.',
+    skills: [
+      { name: 'Git', icon: SiGit },
+      { name: 'GitHub', icon: SiGithub },
+      { name: 'Postman', icon: SiPostman },
+      { name: 'Firebase Console', icon: SiFirebase },
+      { name: 'Android Studio', icon: SiAndroidstudio },
+      { name: 'Visual Studio 2022', icon: TbBrandVisualStudio },
+      { name: 'VS Code', icon: TbBrandVscode },
+      { name: 'Figma', icon: SiFigma },
+    ],
+  },
 ];
+
+export const concepts = ['OOP', 'REST APIs', 'Agile Development', 'Debugging', 'Unit Testing'];

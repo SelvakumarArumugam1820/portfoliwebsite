@@ -1,132 +1,192 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowUpRight, Download, Mail, MapPin } from 'lucide-react';
+import { FaLinkedinIn, FaGithub } from 'react-icons/fa';
+import { SiFlutter } from 'react-icons/si';
+import portrait from '../../assets/selva_prof.jpg';
+import { profileData } from '../../data/profileData';
+import { openLinkedIn } from '../../utils/linkedinUtils';
+import { EASE } from '../../animations/framerConfig';
+import CountUp from './CountUp';
 import styles from './Hero.module.css';
-import profileImg from '../../assets/profile.png';
-import useTypewriter from '../../hooks/useTypewriter';
-import { fadeIn, staggerContainer } from '../../animations/framerConfig';
 
+const intro = {
+    hidden: { opacity: 0, y: 18 },
+    show: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE, delay: 0.35 + i * 0.08 } }),
+};
 
-const Stats = () => (
-    <motion.div
-        variants={staggerContainer(0.2, 0.8)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-        className={styles.statsRow}
-    >
-        <motion.div variants={fadeIn('up', 'spring', 0.1, 0.8)} className={styles.statItem}>
-            <h3>1+</h3>
-            <p>Years Experience</p>
-        </motion.div>
-        <motion.div variants={fadeIn('up', 'spring', 0.2, 0.8)} className={styles.statItem}>
-            <h3>4+</h3>
-            <p>Projects</p>
-        </motion.div>
-        <motion.div variants={fadeIn('up', 'spring', 0.3, 0.8)} className={styles.statItem}>
-            <h3>2+</h3>
-            <p>Domains</p>
-        </motion.div>
-    </motion.div>
-);
+const line = {
+    hidden: { y: '110%' },
+    show: (i = 0) => ({ y: '0%', transition: { duration: 1, ease: EASE, delay: 0.1 + i * 0.1 } }),
+};
 
 const Hero = () => {
+    const ref = useRef(null);
+    const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+    const portraitY = useTransform(scrollYProgress, [0, 1], [0, 40]);
+
+    const [first, last] = profileData.name.split(' ');
+
     return (
-        <section className={`${styles.hero} home`} id="home">
-            <div className={styles.container}>
-                <div className={styles.content}>
-                    <motion.div
-                        variants={fadeIn('right', 'spring', 0.2, 1)}
-                        initial="hidden"
-                        animate="show"
-                        className={styles.greeting}
-                    >
-                        Hello, I'm Selvakumar <motion.span
-                            animate={{ rotate: [0, 50, 0] }}
-                            transition={{ duration: 1, repeat: Infinity, ease: 'easeInOut' }}
-                            style={{ display: 'inline-block', transformOrigin: '70% 80%' }}
-                        >👋</motion.span>
-                    </motion.div>
+        <section ref={ref} className={styles.hero} id="home" aria-labelledby="hero-title">
+            <div className={styles.backdrop} aria-hidden="true" />
 
-                    <motion.h1
-                        variants={fadeIn('right', 'spring', 0.3, 1)}
-                        initial="hidden"
-                        animate="show"
-                        className={styles.headerTitle}
-                    >
-                        Building Scalable <br />
-                        Apps with <span className={styles.accent}>Flutter.</span>
-                    </motion.h1>
-
-                    <motion.p
-                        variants={fadeIn('right', 'spring', 0.35, 1)}
-                        initial="hidden"
-                        animate="show"
-                        className={styles.techStackTag}
-                    >
-                        Flutter • .NET • PostgreSQL
+            <div className={`container ${styles.layout}`}>
+                <div className={styles.copy}>
+                    <motion.p className={styles.status} variants={intro} custom={0} initial="hidden" animate="show">
+                        <span className={styles.statusDot} aria-hidden="true" />
+                        {profileData.currentRole} at {profileData.currentCompany}
                     </motion.p>
 
-                    <motion.p
-                        variants={fadeIn('right', 'spring', 0.4, 1)}
-                        initial="hidden"
-                        animate="show"
-                        className={styles.about}
-                    >
-                        I'm a Flutter-focused Mobile App Developer with one year of professional experience building scalable, high-performance mobile applications and full-stack solutions. I specialize in clean architecture, API integration, and delivering reliable user-centered experiences.
+                    <h1 id="hero-title" className={styles.name}>
+                        <span className={styles.mask}>
+                            <motion.span className={styles.line} variants={line} custom={0} initial="hidden" animate="show">
+                                {first}
+                            </motion.span>
+                        </span>
+                        <span className={styles.mask}>
+                            <motion.span className={styles.line} variants={line} custom={1} initial="hidden" animate="show">
+                                {last}
+                                <span className={styles.period}>.</span>
+                            </motion.span>
+                        </span>
+                    </h1>
+
+                    <motion.p className={styles.title} variants={intro} custom={1} initial="hidden" animate="show">
+                        Full-Stack <span className="serif">Mobile</span> Developer
                     </motion.p>
 
-                    <motion.div
-                        variants={fadeIn('up', 'spring', 0.5, 1)}
+                    <motion.p className={styles.intro} variants={intro} custom={2} initial="hidden" animate="show">
+                        {profileData.heroIntro}
+                    </motion.p>
+
+                    <motion.ul
+                        className={styles.stackList}
+                        aria-label="Core technologies"
+                        variants={intro}
+                        custom={2.5}
                         initial="hidden"
                         animate="show"
-                        className={styles.ctaGroup}
                     >
-                        <a href="#contact" className={styles.primaryBtn}>Let's Talk</a>
-                        <a href="#projects" className={styles.secondaryBtn}>View Projects</a>
+                        {profileData.coreStack.map((t) => (
+                            <li key={t}>{t}</li>
+                        ))}
+                    </motion.ul>
+
+                    <motion.div className={styles.ctas} variants={intro} custom={3} initial="hidden" animate="show">
+                        <a href="#projects" className="btn btn-primary">
+                            View Projects <ArrowUpRight aria-hidden="true" />
+                        </a>
+                        <a
+                            href={profileData.resume}
+                            download={profileData.resumeFileName}
+                            className="btn btn-ghost"
+                            data-testid="hero-resume"
+                        >
+                            Download Resume <Download aria-hidden="true" />
+                        </a>
                     </motion.div>
 
-                    <motion.div
-                        variants={staggerContainer(0.2, 0.6)}
-                        initial="hidden"
-                        animate="show"
-                        className={styles.statsGrid}
-                    >
-                        <motion.div variants={fadeIn('up', 'spring', 0, 0.8)} className={styles.statItem}>
-                            <h3>1+</h3>
-                            <p>Years Experience</p>
-                        </motion.div>
-                        <motion.div variants={fadeIn('up', 'spring', 0, 0.8)} className={styles.statItem}>
-                            <h3>3+</h3>
-                            <p>Production Projects</p>
-                        </motion.div>
-                        <motion.div variants={fadeIn('up', 'spring', 0, 0.8)} className={styles.statItem}>
-                            <h3>10+</h3>
-                            <p> Features Implemented</p>
-                        </motion.div>
+                    <motion.div className={styles.meta} variants={intro} custom={4} initial="hidden" animate="show">
+                        <div className={styles.socials}>
+                            <a
+                                href={profileData.linkedin}
+                                onClick={openLinkedIn}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="icon-btn"
+                                aria-label="LinkedIn profile"
+                            >
+                                <FaLinkedinIn aria-hidden="true" />
+                            </a>
+                            <a
+                                href={profileData.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="icon-btn"
+                                aria-label="GitHub profile"
+                            >
+                                <FaGithub aria-hidden="true" />
+                            </a>
+                            <a href={`mailto:${profileData.email}`} className="icon-btn" aria-label="Send an email">
+                                <Mail aria-hidden="true" />
+                            </a>
+                        </div>
+                        <span className={styles.location}>
+                            <MapPin aria-hidden="true" /> Tiruchirappalli, India
+                        </span>
                     </motion.div>
                 </div>
 
-                <motion.div
-                    variants={fadeIn('left', 'spring', 0.5, 1)}
-                    initial="hidden"
-                    animate="show"
-                    className={styles.portraitArea}
-                >
-                    <div className={styles.profileCard}>
-                        <div className={styles.imageWrapper}>
-                            <img
-                                src={profileImg}
-                                alt="Selvakumar Arumugam"
-                                className={styles.profileImg}
-                            />
-                        </div>
-                    </div>
+                <motion.div className={styles.visual} style={{ y: portraitY }}>
+                    <motion.div
+                        className={styles.frame}
+                        initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
+                        animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+                        transition={{ duration: 1.3, ease: EASE, delay: 0.2 }}
+                    >
+                        <motion.img
+                            src={portrait}
+                            alt="Portrait of Selvakumar Arumugam, Full-Stack Mobile Developer"
+                            width="1086"
+                            height="1448"
+                            fetchPriority="high"
+                            decoding="async"
+                            className={styles.portrait}
+                            initial={{ scale: 1.12 }}
+                            animate={{ scale: 1 }}
+                            transition={{ duration: 1.8, ease: EASE, delay: 0.2 }}
+                        />
+                    </motion.div>
+
+                    <motion.div
+                        className={`${styles.badge} ${styles.badgeTop}`}
+                        initial={{ opacity: 0, x: -16 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.8, ease: EASE, delay: 1.1 }}
+                    >
+                        <span className={styles.badgeIcon} aria-hidden="true"><SiFlutter /></span>
+                        <span>
+                            <strong>Flutter-first</strong>
+                            <small>Mobile · .NET · React</small>
+                        </span>
+                    </motion.div>
+
+                    <motion.div
+                        className={`${styles.badge} ${styles.badgeBottom}`}
+                        initial={{ opacity: 0, x: 16 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.8, ease: EASE, delay: 1.25 }}
+                    >
+                        <span className={styles.badgeMetric}>2,500+</span>
+                        <span>
+                            <strong>users in production</strong>
+                            <small>StudioMart 2.0</small>
+                        </span>
+                    </motion.div>
                 </motion.div>
             </div>
+
+            <div className={`container ${styles.statsWrap}`}>
+                <motion.dl
+                    className={styles.stats}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.9, ease: EASE, delay: 0.8 }}
+                >
+                    {profileData.stats.map((s) => (
+                        <div key={s.label} className={styles.stat}>
+                            <dt className={styles.statLabel}>{s.label}</dt>
+                            <dd className={styles.statValue}>
+                                <CountUp value={s.value} suffix={s.suffix} />
+                            </dd>
+                        </div>
+                    ))}
+                </motion.dl>
+            </div>
+
         </section>
     );
 };
-
-
 
 export default Hero;

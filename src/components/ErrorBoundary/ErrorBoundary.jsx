@@ -6,7 +6,7 @@ class ErrorBoundary extends React.Component {
         this.state = { hasError: false };
     }
 
-    static getDerivedStateFromError(error) {
+    static getDerivedStateFromError() {
         return { hasError: true };
     }
 
@@ -23,21 +23,22 @@ class ErrorBoundary extends React.Component {
                     flexDirection: 'column',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    backgroundColor: '#0F1115',
-                    color: 'white',
+                    backgroundColor: 'var(--bg)',
+                    color: 'var(--text)',
                     padding: '20px',
                     textAlign: 'center'
                 }}>
-                    <h1 style={{ color: '#FF4081', marginBottom: '10px' }}>Oops! Something went wrong.</h1>
+                    <h1 style={{ color: 'var(--accent)', marginBottom: '10px' }}>Oops! Something went wrong.</h1>
                     <p>The application encountered an unexpected error.</p>
                     <button
                         onClick={() => window.location.reload()}
                         style={{
                             marginTop: '20px',
                             padding: '10px 20px',
-                            backgroundColor: '#00C853',
-                            color: 'white',
-                            borderRadius: '5px',
+                            backgroundColor: 'var(--btn-bg)',
+                            color: 'var(--btn-fg)',
+                            border: 0,
+                            borderRadius: '999px',
                             cursor: 'pointer'
                         }}
                     >

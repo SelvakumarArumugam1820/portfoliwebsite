@@ -1,32 +1,36 @@
 export const experienceData = [
-    {
-        id: 1,
-        company: "Vaanam Technologies Coimbatore",
-        website: "https://vaanamtech.com",
-        period: "May 2025 – Present",
-        role: "Flutter Mobile Developer | Full Stack Developer",
-        isCurrent: true,
-        projects: [
-            {
-                title: "StudioMart 2.0",
-                tags: ["Technical Contribution", "Architecture Exposure"],
-                bullets: [
-                    "Owned the end-to-end development of critical mobile modules using Flutter, ensuring responsive UI and smooth user experience.",
-                    "Implemented secure Stripe payment workflows and optimized API communication layers between mobile and .NET backend.",
-                    "Collaborated in architecture discussions for PostgreSQL database design to handle scalable business CRM operations.",
-                    "Simplified complex booking logic through modular code structure and efficient state management."
-                ]
-            },
-            {
-                title: "Max-E Online Exam Portal",
-                tags: ["Full Stack Development", "Security Implementation"],
-                bullets: [
-                    "Developed secure candidate authentication and registration modules using ReactJS and .NET Web APIs.",
-                    "Designed modular backend systems for automated exam scheduling and real-time candidate monitoring.",
-                    "Worked closely with cross-functional teams to implement role-based access control and data integrity checks.",
-                    "Identified and resolved performance bottlenecks in high-concurrency exam scenarios."
-                ]
-            }
-        ]
-    }
+  {
+    id: 'vaanam',
+    role: 'Software Developer',
+    company: 'Vaanam Technologies',
+    website: 'https://vaanamtech.com',
+    location: 'Coimbatore',
+    period: 'May 2025 – Present',
+    type: 'Full-time',
+    isCurrent: true,
+    highlights: [
+      'Engineered 50+ production features for Flutter mobile and .NET Web API applications.',
+      'Resolved 100+ bugs across Flutter, React, .NET and SQL Server codebases.',
+      'Built and integrated 20+ REST APIs with PostgreSQL and SQL Server, powering core modules across 3 production applications.',
+      'Optimized SQL queries, reducing average response time by 30% and improving overall application performance.',
+    ],
+    projects: ['StudioMart 2.0', 'Max-E Online Exam Portal'],
+    stack: ['Flutter', 'Dart', '.NET Web API', 'React', 'PostgreSQL', 'SQL Server', 'Git'],
+  },
+  {
+    id: 'ceasura',
+    role: 'Data Science Intern',
+    company: 'Ceasura Technologies',
+    location: 'Chennai',
+    period: 'Jan 2023 – Apr 2023',
+    type: 'Internship',
+    isCurrent: false,
+    highlights: [
+      'Designed a sales market prediction model in Python, improving forecast accuracy by 20%.',
+      'Performed data analysis and forecasting in Excel on 1,000+ sales records.',
+      'Generated business insights through predictive analytics, supporting 3+ business decisions.',
+    ],
+    projects: [],
+    stack: ['Python', 'Excel', 'Predictive Analytics'],
+  },
 ];

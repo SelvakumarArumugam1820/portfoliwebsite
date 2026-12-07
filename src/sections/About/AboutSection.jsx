@@ -1,75 +1,81 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Zap, Target, Layers } from 'lucide-react';
+import { Smartphone, Server, Monitor, Database } from 'lucide-react';
+import SectionTitle from '../../components/SectionTitle/SectionTitle';
+import Reveal from '../../components/Reveal/Reveal';
+import { profileData } from '../../data/profileData';
 import styles from './About.module.css';
-import { fadeIn, staggerContainer } from '../../animations/framerConfig';
 
-const AboutSection = () => {
-    return (
-        <section className={`${styles.about} about alternate-bg`} id="about">
-            <div className="section-container">
-                <div className={styles.mainGrid}>
-                    <motion.div
-                        variants={fadeIn('right', 'spring', 0.2, 1)}
-                        initial="hidden"
-                        whileInView="show"
-                        viewport={{ once: true }}
-                        className={styles.contentSide}
-                    >
-                        <p className={styles.preTitle}>Creative Developer</p>
-                        <h2 className={styles.title}>Creative Flutter Developer & <span>Mobile Application Specialist</span></h2>
-                        <p className={styles.paragraph}>
-                            I am a Flutter-focused Software Developer at Vaanam Technologies, building scalable mobile and web solutions that combine performance, reliability, and user-centric design. With hands-on experience in real-world product development, I contribute to delivering production-ready applications that solve practical business challenges.
-                        </p>
-                        <p className={styles.paragraph}>
-                            My approach blends clean architecture principles with collaborative teamwork, ensuring that every solution is maintainable, efficient, and aligned with long-term product goals.
-                        </p>
-                        <ul className={styles.valueList}>
-                            <li>Clean Architecture & API Integration</li>
-                            <li>Production-Ready Mobile Apps</li>
-                            <li>Scalable Backend Systems</li>
-                        </ul>
-                    </motion.div>
+const facts = [
+    { label: 'Currently', value: `${profileData.currentRole}, ${profileData.currentCompany}` },
+    { label: 'Experience', value: '1+ years (since May 2025)' },
+    { label: 'Education', value: 'MCA, Anna University (2025)' },
+    { label: 'Based in', value: 'Tiruchirappalli, Tamil Nadu' },
+];
 
-                    <div className={styles.highlightsGrid}>
-                        <motion.div
-                            variants={fadeIn('up', 'spring', 0.1, 1)}
-                            initial="hidden"
-                            whileInView="show"
-                            viewport={{ once: true }}
-                            className={styles.highlightCard}
-                        >
-                            <span className={styles.icon}><Zap size={28} /></span>
-                            <h3>Fast Delivery</h3>
-                            <p>Optimized workflows for rapid and stable product launches.</p>
-                        </motion.div>
-                        <motion.div
-                            variants={fadeIn('up', 'spring', 0.2, 1)}
-                            initial="hidden"
-                            whileInView="show"
-                            viewport={{ once: true }}
-                            className={styles.highlightCard}
-                        >
-                            <span className={styles.icon}><Target size={28} /></span>
-                            <h3>Precision</h3>
-                            <p>Meticulous attention to detail in UI and architecture.</p>
-                        </motion.div>
-                        <motion.div
-                            variants={fadeIn('up', 'spring', 0.3, 1)}
-                            initial="hidden"
-                            whileInView="show"
-                            viewport={{ once: true }}
-                            className={styles.highlightCard}
-                        >
-                            <span className={styles.icon}><Layers size={28} /></span>
-                            <h3>Modern Stack</h3>
-                            <p>Utilizing the latest and most efficient technologies.</p>
-                        </motion.div>
-                    </div>
+const focus = [
+    {
+        icon: Smartphone,
+        title: 'Mobile apps',
+        text: 'Cross-platform Flutter and Dart applications with responsive UI and REST API integration.',
+    },
+    {
+        icon: Server,
+        title: 'Backend & APIs',
+        text: 'REST APIs and service layers on ASP.NET Core and .NET Web API, written in C#.',
+    },
+    {
+        icon: Monitor,
+        title: 'Web interfaces',
+        text: 'Responsive React interfaces connected to .NET Web API back ends.',
+    },
+    {
+        icon: Database,
+        title: 'Data & performance',
+        text: 'PostgreSQL and SQL Server data layers, with a focus on query optimization and performance.',
+    },
+];
+
+const AboutSection = () => (
+    <section className="section" id="about" aria-labelledby="about-title">
+        <div className="container">
+            <div className={styles.top}>
+                <div>
+                    <SectionTitle
+                        id="about-title"
+                        index="01"
+                        eyebrow="About"
+                        title={<>Building products that <span className="serif">hold up</span> in production.</>}
+                    />
+                    <Reveal group className={styles.copy}>
+                        {profileData.summary.map((p) => (
+                            <Reveal.Item as="p" key={p.slice(0, 24)}>{p}</Reveal.Item>
+                        ))}
+                    </Reveal>
                 </div>
+
+                <Reveal as="aside" delay={0.15} className={styles.facts} aria-label="Quick facts">
+                    <p className={styles.factsHeading}>Quick facts</p>
+                    <dl>
+                        {facts.map((f) => (
+                            <div key={f.label} className={styles.fact}>
+                                <dt>{f.label}</dt>
+                                <dd>{f.value}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </Reveal>
             </div>
-        </section>
-    );
-};
+
+            <Reveal group as="ul" staggerBy={0.1} className={styles.focusGrid}>
+                {focus.map(({ icon: Icon, title, text }) => (
+                    <Reveal.Item as="li" key={title} className={styles.focusCard}>
+                        <span className={styles.focusIcon} aria-hidden="true"><Icon /></span>
+                        <h3>{title}</h3>
+                        <p>{text}</p>
+                    </Reveal.Item>
+                ))}
+            </Reveal>
+        </div>
+    </section>
+);
 
 export default AboutSection;

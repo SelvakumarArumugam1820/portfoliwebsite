@@ -1,133 +1,144 @@
-.about {
-    padding: 80px 0;
-    overflow: hidden;
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
 }
 
-.mainGrid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
+.copy {
+  display: grid;
+  gap: 18px;
+  max-width: 640px;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  color: var(--text-2);
 }
 
-.contentSide {
-    max-width: 600px;
+.facts {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  padding: 24px 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-card);
 }
 
-.preTitle {
-    color: var(--primary-green);
-    text-transform: uppercase;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    font-size: 0.8rem;
-    margin-bottom: 16px;
+.factsHeading {
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
-.title {
-    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-    font-weight: 800;
-    line-height: 1.15;
-    color: var(--text-primary);
-    margin-bottom: 24px;
-    letter-spacing: -0.03em;
+.fact {
+  display: grid;
+  gap: 2px;
+  padding: 13px 0;
 }
 
-.title span {
-    color: var(--primary-green);
+.fact + .fact {
+  border-top: 1px solid var(--line);
 }
 
-.paragraph {
-    font-size: 1.05rem;
-    color: var(--text-secondary);
-    line-height: 1.7;
-    margin-bottom: 20px;
+.fact dt {
+  font-size: 13px;
+  color: var(--text-3);
 }
 
-.valueList {
-    list-style: none;
-    padding: 0;
-    margin: 16px 0 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+.fact dd {
+  font-weight: 600;
+  color: var(--text);
 }
 
-.valueList li {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    display: flex;
-    align-items: center;
-    gap: 10px;
+.focusGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: clamp(32px, 4vw, 48px);
 }
 
-.valueList li::before {
-    content: '✔';
-    color: var(--primary-green);
-    font-size: 0.85rem;
-    font-weight: 700;
+.focusCard {
+  position: relative;
+  padding: 24px 22px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elev);
+  overflow: hidden;
+  transition: border-color 0.35s, translate 0.5s var(--ease-out), background-color 0.35s;
 }
 
-.highlightsGrid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
+.focusCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 80% at 0% 0%, var(--accent-soft), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.45s;
 }
 
-.highlightCard {
-    background: var(--bg-secondary);
-    padding: 28px;
-    border-radius: 20px;
-    border: 1px solid var(--border-color);
-    transition: var(--transition);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+.focusCard:hover {
+  border-color: var(--accent-line);
+  translate: 0 -4px;
 }
 
-.highlightCard:hover {
-    transform: translateX(10px);
-    border-color: var(--primary-green);
-    box-shadow: var(--shadow-md);
+.focusCard:hover::before {
+  opacity: 1;
 }
 
-.icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background: rgba(0, 200, 83, 0.08);
-    color: var(--primary-green);
-    margin-bottom: 4px;
+.focusIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
-.highlightCard h3 {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--text-primary);
+.focusIcon svg {
+  width: 20px;
+  height: 20px;
 }
 
-.highlightCard p {
-    font-size: 0.95rem;
-    color: var(--text-secondary);
-    line-height: 1.5;
+.focusCard h3 {
+  position: relative;
+  font-size: 1.125rem;
+  margin-bottom: 8px;
+}
+
+.focusCard p {
+  position: relative;
+  font-size: 15px;
+  color: var(--text-2);
 }
 
 @media (max-width: 1024px) {
-    .mainGrid {
-        grid-template-columns: 1fr;
-        gap: 50px;
-    }
-
-    .contentSide {
-        max-width: 100%;
-    }
+  .focusGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-@media (max-width: 768px) {
-    .about {
-        padding: 60px 0;
-    }
+@media (max-width: 860px) {
+  .top {
+    grid-template-columns: 1fr;
+  }
+
+  .facts {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .focusGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .facts {
+    padding: 22px;
+  }
 }

@@ -1,77 +1,91 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import styles from './Experience.module.css';
+import { useRef } from 'react';
+import { motion, useScroll } from 'framer-motion';
+import { ArrowUpRight, MapPin } from 'lucide-react';
+import SectionTitle from '../../components/SectionTitle/SectionTitle';
+import Reveal from '../../components/Reveal/Reveal';
 import { experienceData } from '../../data/experienceData';
-import { fadeIn, staggerContainer } from '../../animations/framerConfig';
+import styles from './Experience.module.css';
 
 const ExperienceSection = () => {
+    const listRef = useRef(null);
+    const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 75%', 'end 60%'] });
+
     return (
-        <section className={`${styles.experience} experience`} id="experience">
-            <div className="section-container">
-                <div className={styles.header}>
-                    <p className={styles.preTitle}>Professional Path</p>
-                    <h2 className={styles.title}>Working <span>Journey.</span></h2>
-                </div>
+        <section className="section" id="experience" aria-labelledby="experience-title">
+            <div className="container">
+                <SectionTitle
+                    id="experience-title"
+                    index="03"
+                    eyebrow="Experience"
+                    title={<>Where I&apos;ve been <span className="serif">building</span>.</>}
+                />
 
-                <div className={styles.timeline}>
-                    {experienceData.map((exp, i) => (
-                        <motion.div
-                            key={i}
-                            variants={fadeIn('up', 'spring', i * 0.1, 0.8)}
-                            initial="hidden"
-                            whileInView="show"
-                            viewport={{ once: true }}
-                            className={styles.timelineItem}
-                        >
-                            <div className={styles.timelineMarker}>
-                                <div className={styles.dot}></div>
-                                <div className={styles.line}></div>
+                <div ref={listRef} className={styles.timeline}>
+                    <span className={styles.rail} aria-hidden="true">
+                        <motion.span className={styles.railFill} style={{ scaleY: scrollYProgress }} />
+                    </span>
+
+                    <ol className={styles.list}>
+                    {experienceData.map((job) => (
+                        <Reveal as="li" key={job.id} className={styles.item}>
+                            <span className={`${styles.node} ${job.isCurrent ? styles.nodeCurrent : ''}`} aria-hidden="true" />
+
+                            <div className={styles.when}>
+                                <p className={styles.period}>{job.period}</p>
+                                <p className={styles.metaLine}>
+                                    <MapPin aria-hidden="true" /> {job.location}
+                                </p>
+                                <span className={`${styles.type} ${job.isCurrent ? styles.typeCurrent : ''}`}>
+                                    {job.isCurrent ? 'Current role' : job.type}
+                                </span>
                             </div>
-                            <div className={styles.content}>
-                                <div className={styles.card}>
-                                    <div className={styles.cardHeader}>
-                                        <div className={styles.companyInfo}>
-                                            <h3>{exp.role}</h3>
-                                            <p>
-                                                <a href={exp.website} target="_blank" rel="noopener noreferrer" className={styles.companyLink}>
-                                                    {exp.company}
-                                                </a>
-                                            </p>
-                                        </div>
-                                        <div className={styles.periodBadge}>
-                                            <span>🗓️ {exp.period}</span>
-                                        </div>
-                                    </div>
 
-                                    <div className={styles.divider}></div>
+                            <article className={styles.card}>
+                                <header className={styles.cardHead}>
+                                    <h3>{job.role}</h3>
+                                    {job.website ? (
+                                        <a
+                                            href={job.website}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className={styles.company}
+                                        >
+                                            {job.company} <ArrowUpRight aria-hidden="true" />
+                                            <span className="visually-hidden">(opens in a new tab)</span>
+                                        </a>
+                                    ) : (
+                                        <p className={styles.company}>{job.company}</p>
+                                    )}
+                                </header>
 
-                                    <div className={styles.projectBlocks}>
-                                        {exp.projects.map((project, pIdx) => (
-                                            <div key={pIdx} className={styles.projectBlock}>
-                                                <h4 className={styles.projectTitle}>{project.title}</h4>
-                                                <div className={styles.techTags}>
-                                                    {project.tags.map((tag, tIdx) => (
-                                                        <span key={tIdx} className={styles.techTag}>{tag}</span>
-                                                    ))}
-                                                </div>
-                                                <ul className={styles.bullets}>
-                                                    {project.bullets.map((bullet, bIdx) => (
-                                                        <li key={bIdx}>{bullet}</li>
-                                                    ))}
-                                                </ul>
-                                            </div>
+                                <ul className={styles.highlights}>
+                                    {job.highlights.map((h) => (
+                                        <li key={h}>{h}</li>
+                                    ))}
+                                </ul>
+
+                                {job.projects.length > 0 && (
+                                    <p className={styles.projects}>
+                                        <span>Key projects</span>
+                                        {job.projects.map((p) => (
+                                            <a key={p} href="#projects" className={styles.projectLink}>{p}</a>
                                         ))}
-                                    </div>
-                                </div>
-                            </div>
-                        </motion.div>
+                                    </p>
+                                )}
+
+                                <ul className={styles.stack} aria-label="Technologies used">
+                                    {job.stack.map((t) => (
+                                        <li key={t} className="chip">{t}</li>
+                                    ))}
+                                </ul>
+                            </article>
+                        </Reveal>
                     ))}
+                    </ol>
                 </div>
             </div>
         </section>
     );
 };
-
-
 
 export default ExperienceSection;

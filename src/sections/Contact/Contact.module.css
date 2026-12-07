@@ -1,213 +1,217 @@
-.contact {
-    position: relative;
-    padding: 80px 0;
-    background: var(--bg-secondary);
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 88px);
+  align-items: start;
 }
 
-.mainGrid {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 100px;
-    align-items: center;
+.channels {
+  display: grid;
+  gap: 10px;
 }
 
-.infoSide {
-    display: flex;
-    flex-direction: column;
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  transition: border-color 0.3s;
 }
 
-.preTitle {
-    color: var(--primary-green);
-    text-transform: uppercase;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    font-size: 0.8rem;
-    margin-bottom: 20px;
+.channel:hover {
+  border-color: var(--line-strong);
 }
 
-.title {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 800;
-    color: var(--text-primary);
-    margin-bottom: 32px;
-    letter-spacing: -0.04em;
-    line-height: 1.1;
+.channelIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
-.title span {
-    color: var(--primary-green);
+.channelIcon svg {
+  width: 18px;
+  height: 18px;
 }
 
-.paragraph {
-    font-size: 1.15rem;
-    color: var(--text-secondary);
-    line-height: 1.7;
-    margin-bottom: 40px;
+.channelBody {
+  display: grid;
+  min-width: 0;
+  flex: 1;
 }
 
-.contactDetails {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+.channelBody small {
+  font-size: 12.5px;
+  color: var(--text-3);
 }
 
-.contactItem {
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
+.channelBody a,
+.channelBody span {
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
-.iconWrapper {
-    font-size: 1.5rem;
-    line-height: 1;
-    padding-top: 4px;
+.channelBody a {
+  transition: color 0.25s;
 }
 
-.info label {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    margin-bottom: 4px;
-    display: block;
+.channelBody a:hover {
+  color: var(--accent);
 }
 
-.info p,
-.info a {
-    font-size: 1.1rem;
-    color: var(--text-primary);
-    font-weight: 600;
-    text-decoration: none;
-    transition: var(--transition);
+.copy {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  color: var(--text-2);
+  transition: color 0.25s, border-color 0.25s;
 }
 
-.info a:hover {
-    color: var(--primary-green);
+.copy:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
 }
 
-.formSide {
-    background: var(--bg-primary);
-    padding: 60px;
-    border-radius: 40px;
-    border: 1px solid var(--border-color);
+.copy svg {
+  width: 16px;
+  height: 16px;
+}
+
+.profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.profileLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elev);
+  font-weight: 600;
+  font-size: 14px;
+  transition: color 0.25s, border-color 0.25s, background-color 0.25s;
+}
+
+.profileLink svg {
+  width: 16px;
+  height: 16px;
+}
+
+.profileLink:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+/* ---------- form ---------- */
+.formCard {
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(90% 60% at 100% 0%, var(--glow), transparent 60%),
+    var(--surface);
+  box-shadow: var(--shadow-card);
 }
 
 .form {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    transition: var(--transition);
+  display: grid;
+  gap: 16px;
 }
 
-.successForm {
-    opacity: 0.7;
-    pointer-events: none;
+.formTitle {
+  font-size: 1.35rem;
+  margin-bottom: 4px;
 }
 
-.inputGroup {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+.field {
+  display: grid;
+  gap: 8px;
 }
 
-.inputGroup label {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-left: 4px;
+.field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
 }
 
-.inputGroup input,
-.inputGroup textarea {
-    background: var(--bg-secondary);
-    border: 1.5px solid var(--border-color);
-    padding: 16px;
-    border-radius: 12px;
-    font-size: 1rem;
-    color: var(--text-primary);
-    transition: all 0.3s ease;
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--input-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px; /* prevents iOS zoom on focus */
+  transition: border-color 0.25s, box-shadow 0.25s, background-color 0.25s;
 }
 
-.inputGroup input:focus,
-.inputGroup textarea:focus {
-    outline: none;
-    border-color: var(--primary-green);
-    background: var(--bg-primary);
-    box-shadow: 0 0 0 4px rgba(0, 200, 83, 0.1);
+.field textarea {
+  resize: vertical;
+  min-height: 140px;
 }
 
-.inputGroup input:invalid:not(:placeholder-shown),
-.inputGroup textarea:invalid:not(:placeholder-shown) {
-    border-color: #ff5252;
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--text-3);
+  opacity: 0.8;
 }
 
-.submitBtn {
-    background: var(--text-primary);
-    color: var(--white);
-    padding: 18px;
-    border-radius: 100px;
-    border: none;
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    margin-top: 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--input-focus-bg);
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
-.submitBtn:hover {
-    background: var(--primary-green);
-    transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(0, 200, 83, 0.25);
+.submit {
+  width: 100%;
+  margin-top: 6px;
 }
 
-.btnContent {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+.submit:disabled {
+  opacity: 0.75;
+  cursor: progress;
+  transform: none;
 }
 
 .spinner {
-    width: 18px;
-    height: 18px;
-    border: 3px solid rgba(255, 255, 255, 0.3);
-    border-radius: 50%;
-    border-top-color: #fff;
-    animation: spin 0.8s linear infinite;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--btn-fg) 35%, transparent);
+  border-top-color: var(--btn-fg);
+  animation: spin 0.8s linear infinite;
 }
 
 @keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.submitBtn:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
-    transform: none !important;
-}
-
-@media (max-width: 1200px) {
-    .mainGrid {
-        grid-template-columns: 1fr;
-        gap: 80px;
-    }
-}
-
-@media (max-width: 768px) {
-    .contact {
-        padding: 60px 0;
-    }
-
-    .formSide {
-        padding: 40px;
-    }
-
-    .title {
-        font-size: 2.5rem;
-    }
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
 }

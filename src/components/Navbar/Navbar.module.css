@@ -1,199 +1,308 @@
-.navbar {
+.header {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100px;
-  display: flex;
-  align-items: center;
-  z-index: 1000;
-  transition: var(--transition);
+  inset: 0 0 auto 0;
+  z-index: 100;
+  transition: background-color 0.4s var(--ease-out), border-color 0.4s, backdrop-filter 0.4s;
+  border-bottom: 1px solid transparent;
 }
 
 .scrolled {
-  height: 80px;
-  background: rgba(245, 245, 243, 0.85);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border-color);
+  background: var(--header-bg);
+  border-bottom-color: var(--line);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
 }
 
-.container {
-  max-width: 1300px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 0 40px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.signature {
-  font-family: 'Dancing Script', cursive;
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  cursor: default;
-}
-
-.navLinks {
-  display: flex;
-  gap: 40px;
-}
-
-.navLink {
-  text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  transition: var(--transition);
-  position: relative;
-}
-
-.navLink:hover {
-  color: var(--text-primary);
-}
-
-.navLink.active {
-  color: var(--primary-green);
-}
-
-.navLink.active::after {
-  content: '';
+.progressTrack {
   position: absolute;
-  bottom: -8px;
   left: 0;
-  width: 100%;
+  right: 0;
+  bottom: -1px;
   height: 2px;
-  background: var(--primary-green);
+  overflow: hidden;
 }
 
-.desktopActions {
+.progress {
+  display: block;
+  height: 100%;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+}
+
+.bar {
+  height: var(--nav-h);
   display: flex;
   align-items: center;
-}
-
-.linkedinBtn {
-  text-decoration: none;
-  font-weight: 700;
-  color: #fff;
-  background: #0A66C2;
-  padding: 8px 20px;
-  border-radius: 100px;
-  border: none;
-  transition: var(--transition);
-  font-size: 0.9rem;
-}
-
-.linkedinBtn:hover {
-  background: #084d94;
-  transform: translateY(-2px);
-}
-
-/* Hamburger menu button */
-.hamburger {
-  display: none;
-  flex-direction: column;
   justify-content: space-between;
-  width: 26px;
-  height: 18px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  z-index: 1001;
-}
-
-.hamburger span {
-  width: 100%;
-  height: 2px;
-  background-color: var(--text-primary);
-  transition: all 0.3s ease;
-  border-radius: 2px;
-}
-
-.hamburger.isOpen span:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
-}
-
-.hamburger.isOpen span:nth-child(2) {
-  opacity: 0;
-}
-
-.hamburger.isOpen span:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
-}
-
-/* Mobile Menu Overlay */
-.mobileMenu {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: 280px;
-  height: 100vh;
-  background: var(--bg-primary);
-  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.05);
-  z-index: 1000;
-  padding: 100px 40px;
-  display: flex;
-  flex-direction: column;
-}
-
-.mobileLinks {
-  display: flex;
-  flex-direction: column;
   gap: 24px;
 }
 
-.mobileNavLink {
-  text-decoration: none;
-  font-size: 1.1rem;
+/* ---------- brand ---------- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-elev);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-pop);
+  overflow: hidden;
+  transition: transform 0.4s var(--ease-out), border-color 0.3s;
+}
+
+/* the source artwork has generous transparent padding; scale it to fill the circle
+   (uniform scale keeps the original aspect ratio) */
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.32) translateY(4%);
+}
+
+.brand:hover .logo {
+  transform: rotate(-4deg);
+  border-color: var(--accent-line);
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brandName {
+  font-weight: 800;
+  font-size: 15.5px;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+
+.brandRole {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+/* ---------- links ---------- */
+.links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--pill-bg);
+}
+
+.link {
+  position: relative;
+  display: block;
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--text-secondary);
-  transition: var(--transition);
+  color: var(--text-2);
+  transition: color 0.25s;
 }
 
-.mobileNavLink:hover,
-.mobileNavLink.active {
-  color: var(--primary-green);
+.link:hover {
+  color: var(--text);
 }
 
-.mobileLinkedInBtn {
-  margin-top: 10px;
-  text-decoration: none;
+.active,
+.active:hover {
+  color: var(--pill-active-fg);
+}
+
+.pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--pill-active-bg);
+  box-shadow: var(--btn-shadow);
+}
+
+.linkText {
+  position: relative;
+}
+
+/* ---------- actions ---------- */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.resumeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
   font-weight: 700;
-  color: #fff;
-  background: #0A66C2;
-  padding: 12px 24px;
-  border-radius: 8px;
-  text-align: center;
-  font-size: 1rem;
+  font-size: 14px;
+  transition: background-color 0.25s, transform 0.35s var(--ease-out);
 }
 
-@media (max-width: 900px) {
-  .navLinks {
+.resumeBtn:hover {
+  background: var(--btn-hover-bg);
+  color: var(--btn-hover-fg);
+  transform: translateY(-1px);
+}
+
+.resumeBtn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.toggle {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+}
+
+.toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- mobile sheet ---------- */
+.sheet {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  height: calc(100dvh - var(--nav-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 24px var(--gutter) max(28px, env(safe-area-inset-bottom));
+  background: var(--bg);
+  overflow-y: auto;
+}
+
+.sheetLinks li + li {
+  border-top: 1px solid var(--line);
+}
+
+.sheetLink {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 16px 0;
+  font-size: clamp(1.6rem, 7vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-2);
+  transition: color 0.25s;
+}
+
+.sheetLink:hover,
+.sheetActive {
+  color: var(--text);
+}
+
+.sheetIndex {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.sheetFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sheetSocials {
+  display: flex;
+  gap: 10px;
+}
+
+@media (max-width: 1080px) {
+  .link {
+    padding: 8px 11px;
+  }
+}
+
+@media (max-width: 960px) {
+  .links {
+    display: none;
+  }
+
+  .toggle {
+    display: grid;
+  }
+}
+
+@media (max-width: 1180px) and (min-width: 961px) {
+  .brandRole {
     display: none;
   }
 }
 
-@media (max-width: 768px) {
-  .navbar {
-    height: 80px;
+@media (max-width: 480px) {
+  .resumeBtn {
+    display: none;
+  }
+}
+
+/* small phones: brand, theme toggle and menu button must share ~320px */
+@media (max-width: 400px) {
+  .bar {
+    gap: 12px;
   }
 
-  .container {
-    padding: 0 24px;
+  .brand {
+    min-width: 0;
+    gap: 10px;
   }
 
-  .signature {
-    font-size: 1.4rem;
-    white-space: nowrap;
+  .brandText {
+    min-width: 0;
   }
 
-  .desktopActions {
+  .brandName {
+    font-size: 14.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brandRole {
     display: none;
   }
 
-  .hamburger {
-    display: flex;
+  .actions {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .brandName {
+    font-size: 14px;
+  }
+
+  .logo {
+    width: 40px;
+    height: 40px;
   }
 }

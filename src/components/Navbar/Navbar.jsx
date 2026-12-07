@@ -1,131 +1,189 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
+import { Download, Menu, X } from 'lucide-react';
+import { FaLinkedinIn, FaGithub } from 'react-icons/fa';
+import { profileData } from '../../data/profileData';
+import { navLinks } from '../../data/navigation';
 import { openLinkedIn } from '../../utils/linkedinUtils';
+import ThemeToggle from '../ThemeToggle/ThemeToggle';
+import { EASE } from '../../animations/framerConfig';
 import styles from './Navbar.module.css';
-
-const navItems = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Internship', href: '#internship' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Contact', href: '#contact' }
-];
 
 const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
-    const [activeSection, setActiveSection] = useState('home');
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [active, setActive] = useState('home');
+    const [open, setOpen] = useState(false);
 
-    const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-    const closeMenu = () => setIsMenuOpen(false);
+    const { scrollYProgress } = useScroll();
+    const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
 
     useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 50);
-
-            const sections = ['home', 'about', 'skills', 'experience', 'internship', 'projects', 'education', 'contact'];
-            const current = sections.find(section => {
-                const element = document.getElementById(section);
-                if (element) {
-                    const rect = element.getBoundingClientRect();
-                    return rect.top <= 100 && rect.bottom >= 100;
-                }
-                return false;
-            });
-            if (current) setActiveSection(current);
-        };
-
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
+        const onScroll = () => setScrolled(window.scrollY > 24);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
-    const navLinks = [
-        { name: 'Home', href: '#home', id: 'home' },
-        { name: 'About', href: '#about', id: 'about' },
-        { name: 'Skills', href: '#skills', id: 'skills' },
+    // Active section = the section crossing a band near the top of the viewport.
+    useEffect(() => {
+        const ids = ['home', ...navLinks.map((l) => l.id)];
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) setActive(entry.target.id);
+                });
+            },
+            { rootMargin: '-35% 0px -60% 0px' }
+        );
+        ids.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) observer.observe(el);
+        });
+        return () => observer.disconnect();
+    }, []);
 
-        { name: 'Experience', href: '#experience', id: 'experience' },
-        { name: 'Internship', href: '#internship', id: 'internship' },
+    useEffect(() => {
+        document.body.classList.toggle('menu-open', open);
+        if (!open) return undefined;
+        const onKey = (e) => e.key === 'Escape' && setOpen(false);
+        const onResize = () => window.innerWidth > 960 && setOpen(false);
+        window.addEventListener('keydown', onKey);
+        window.addEventListener('resize', onResize);
+        return () => {
+            window.removeEventListener('keydown', onKey);
+            window.removeEventListener('resize', onResize);
+        };
+    }, [open]);
 
-        { name: 'Projects', href: '#projects', id: 'projects' },
-        { name: 'Education', href: '#education', id: 'education' },
-        { name: 'Contact', href: '#contact', id: 'contact' },
-    ];
+    const close = () => setOpen(false);
 
     return (
-        <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
-            <div className={styles.container}>
-                <div className={styles.signature}>Selvakumar Arumugam</div>
+        <header className={`${styles.header} ${scrolled || open ? styles.scrolled : ''}`}>
+            <span className={styles.progressTrack} aria-hidden="true">
+                <motion.span className={styles.progress} style={{ scaleX: progress }} />
+            </span>
 
-                {/* Desktop Nav */}
-                <div className={styles.navLinks}>
+            <nav className={`container ${styles.bar}`} aria-label="Primary">
+                <a href="#home" className={styles.brand} onClick={close} aria-label="Selvakumar Arumugam, back to top">
+                    {/* Same artwork as the browser-tab favicon (public/favicon.png) for consistent branding */}
+                    <span className={styles.logo}>
+                        <img src="/favicon.png" alt="" width="360" height="360" decoding="async" />
+                    </span>
+                    <span className={styles.brandText}>
+                        <span className={styles.brandName}>Selvakumar Arumugam</span>
+                        <span className={styles.brandRole}>{profileData.title}</span>
+                    </span>
+                </a>
+
+                <ul className={styles.links}>
                     {navLinks.map((link) => (
-                        <a
-                            key={link.id}
-                            href={link.href}
-                            className={`${styles.navLink} ${activeSection === link.id ? styles.active : ''}`}
-                        >
-                            {link.name}
-                        </a>
+                        <li key={link.id}>
+                            <a
+                                href={`#${link.id}`}
+                                className={`${styles.link} ${active === link.id ? styles.active : ''}`}
+                                aria-current={active === link.id ? 'true' : undefined}
+                            >
+                                {active === link.id && (
+                                    <motion.span
+                                        layoutId="nav-pill"
+                                        className={styles.pill}
+                                        transition={{ type: 'tween', duration: 0.45, ease: EASE }}
+                                    />
+                                )}
+                                <span className={styles.linkText}>{link.name}</span>
+                            </a>
+                        </li>
                     ))}
-                </div>
+                </ul>
 
-                <div className={styles.desktopActions}>
-                    <a href="#" onClick={openLinkedIn} className={styles.linkedinBtn}>
-                        LinkedIn
+                <div className={styles.actions}>
+                    <ThemeToggle />
+                    <a
+                        href={profileData.resume}
+                        download={profileData.resumeFileName}
+                        className={styles.resumeBtn}
+                        data-testid="nav-resume"
+                    >
+                        Resume <Download aria-hidden="true" />
                     </a>
+                    <button
+                        type="button"
+                        className={styles.toggle}
+                        onClick={() => setOpen((o) => !o)}
+                        aria-expanded={open}
+                        aria-controls="mobile-menu"
+                        aria-label={open ? 'Close menu' : 'Open menu'}
+                    >
+                        {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+                    </button>
                 </div>
+            </nav>
 
-                {/* Mobile Hamburger Overlay */}
-                <button
-                    className={`${styles.hamburger} ${isMenuOpen ? styles.isOpen : ''}`}
-                    onClick={toggleMenu}
-                    aria-label="Toggle Menu"
-                >
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-
-                {/* Mobile Menu Overlay */}
-                <AnimatePresence>
-                    {isMenuOpen && (
-                        <motion.div
-                            initial={{ x: '100%' }}
-                            animate={{ x: 0 }}
-                            exit={{ x: '100%' }}
-                            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                            className={styles.mobileMenu}
-                        >
-                            <div className={styles.mobileLinks}>
-                                {navLinks.map((link) => (
+            <AnimatePresence>
+                {open && (
+                    <motion.div
+                        id="mobile-menu"
+                        className={styles.sheet}
+                        initial={{ opacity: 0, y: -12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -12 }}
+                        transition={{ duration: 0.35, ease: EASE }}
+                    >
+                        <ul className={styles.sheetLinks}>
+                            {navLinks.map((link, i) => (
+                                <motion.li
+                                    key={link.id}
+                                    initial={{ opacity: 0, y: 14 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.45, ease: EASE, delay: 0.05 + i * 0.04 }}
+                                >
                                     <a
-                                        key={link.id}
-                                        href={link.href}
-                                        onClick={closeMenu}
-                                        className={`${styles.mobileNavLink} ${activeSection === link.id ? styles.active : ''}`}
+                                        href={`#${link.id}`}
+                                        onClick={close}
+                                        className={`${styles.sheetLink} ${active === link.id ? styles.sheetActive : ''}`}
                                     >
+                                        <span className={styles.sheetIndex}>0{i + 1}</span>
                                         {link.name}
                                     </a>
-                                ))}
+                                </motion.li>
+                            ))}
+                        </ul>
+                        <div className={styles.sheetFooter}>
+                            <a
+                                href={profileData.resume}
+                                download={profileData.resumeFileName}
+                                className="btn btn-primary"
+                                onClick={close}
+                            >
+                                Download Resume <Download aria-hidden="true" />
+                            </a>
+                            <div className={styles.sheetSocials}>
                                 <a
-                                    href="#"
-                                    onClick={(e) => { e.preventDefault(); openLinkedIn(); closeMenu(); }}
-                                    className={styles.mobileLinkedInBtn}
+                                    href={profileData.linkedin}
+                                    onClick={(e) => { openLinkedIn(e); close(); }}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="icon-btn"
+                                    aria-label="LinkedIn profile"
                                 >
-                                    LinkedIn
+                                    <FaLinkedinIn aria-hidden="true" />
+                                </a>
+                                <a
+                                    href={profileData.github}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="icon-btn"
+                                    aria-label="GitHub profile"
+                                >
+                                    <FaGithub aria-hidden="true" />
                                 </a>
                             </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-            </div>
-        </nav>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </header>
     );
 };
-
-
 
 export default Navbar;

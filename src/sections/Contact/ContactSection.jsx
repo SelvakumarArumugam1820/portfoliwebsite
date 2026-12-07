@@ -1,167 +1,209 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
 import toast, { Toaster } from 'react-hot-toast';
+import { Mail, Phone, MapPin, Copy, Check, Send, ArrowUpRight } from 'lucide-react';
+import { FaLinkedinIn, FaGithub } from 'react-icons/fa';
+import SectionTitle from '../../components/SectionTitle/SectionTitle';
+import Reveal from '../../components/Reveal/Reveal';
+import { profileData } from '../../data/profileData';
+import { openLinkedIn } from '../../utils/linkedinUtils';
 import styles from './Contact.module.css';
-import { fadeIn } from '../../animations/framerConfig';
 
-const ContactItem = ({ icon, label, value, link }) => (
-    <div className={styles.contactItem}>
-        <div className={styles.iconWrapper}>{icon}</div>
-        <div className={styles.info}>
-            <label>{label}</label>
-            {link ? (
-                <a href={link} target="_blank" rel="noreferrer">{value}</a>
-            ) : (
-                <p>{value}</p>
-            )}
-        </div>
-    </div>
-);
+// Web3Forms public access key (designed to be exposed client-side).
+const WEB3FORMS_KEY = 'b467c9ab-6830-4eae-b869-021eaddea78e';
+const EMPTY = { from_name: '', from_email: '', message: '' };
 
 const Contact = () => {
-    const [formData, setFormData] = useState({
-        from_name: '',
-        from_email: '',
-        message: ''
-    });
-    const [loading, setLoading] = useState(false);
-    const [success, setSuccess] = useState(false);
+    const [formData, setFormData] = useState(EMPTY);
+    const [status, setStatus] = useState('idle'); // idle | sending | success | error
+    const [copied, setCopied] = useState(false);
 
-    const handleChange = (e) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
+    const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
+
+    const copyEmail = async () => {
+        try {
+            await navigator.clipboard.writeText(profileData.email);
+            setCopied(true);
+            toast.success('Email address copied');
+            setTimeout(() => setCopied(false), 2000);
+        } catch {
+            window.location.href = `mailto:${profileData.email}`;
+        }
     };
 
     const sendEmail = async (e) => {
         e.preventDefault();
-        setLoading(true);
-        setSuccess(false);
+        setStatus('sending');
 
-        const formDataToSubmit = new FormData();
-        formDataToSubmit.append("access_key", "b467c9ab-6830-4eae-b869-021eaddea78e");
-        formDataToSubmit.append("name", formData.from_name);
-        formDataToSubmit.append("email", formData.from_email);
-        formDataToSubmit.append("message", formData.message);
-        formDataToSubmit.append("subject", "New Portfolio Message");
-        formDataToSubmit.append("from_name", "Portfolio Contact Form");
+        const body = new FormData();
+        body.append('access_key', WEB3FORMS_KEY);
+        body.append('name', formData.from_name.trim());
+        body.append('email', formData.from_email.trim());
+        body.append('message', formData.message.trim());
+        body.append('subject', 'New Portfolio Message');
+        body.append('from_name', 'Portfolio Contact Form');
 
         try {
-            const response = await fetch("https://api.web3forms.com/submit", {
-                method: "POST",
-                body: formDataToSubmit
-            });
-
+            const response = await fetch('https://api.web3forms.com/submit', { method: 'POST', body });
             const data = await response.json();
-
             if (data.success) {
-                setLoading(false);
-                setSuccess(true);
-                toast.success('Message sent! I will get back to you soon.', {
-                    duration: 5000,
-                    icon: '🚀',
-                });
-                setFormData({ from_name: '', from_email: '', message: '' });
-                setTimeout(() => setSuccess(false), 5000);
+                setStatus('success');
+                toast.success("Message sent. I'll get back to you soon.", { duration: 5000 });
+                setFormData(EMPTY);
+                setTimeout(() => setStatus('idle'), 5000);
             } else {
-                setLoading(false);
-                console.warn("Web3Forms Submission Failed:", data);
-                toast.error(`System Error: ${data.message || 'Submission rejected'}`);
+                setStatus('error');
+                toast.error(data.message || 'The message could not be sent. Please try again.');
             }
-        } catch (error) {
-            setLoading(false);
-            console.error("Network/CORS Error during submission:", error);
-            toast.error("Signal lost. Check your connection or check console for details.");
+        } catch {
+            setStatus('error');
+            toast.error('Network error. Please check your connection or email me directly.');
         }
     };
 
-
-
     return (
-        <section className={`${styles.contact} contact alternate-bg`} id="contact">
-            <Toaster position="bottom-right" />
-            <div className="section-container">
-                <div className={styles.mainGrid}>
-                    <motion.div
-                        variants={fadeIn('right', 'spring', 0.2, 1)}
-                        initial="hidden"
-                        whileInView="show"
-                        viewport={{ once: true }}
-                        className={styles.infoSide}
-                    >
-                        <p className={styles.preTitle}>Get in Touch</p>
-                        <h2 className={styles.title}>Let's discuss <br /><span>your next project.</span></h2>
-                        <p className={styles.paragraph}>
-                            I am currently open to new opportunities and collaborations.
-                            Whether you have a question or just want to say hi, I'll try my best to get back to you!
-                        </p>
+        <section className="section" id="contact" aria-labelledby="contact-title">
+            <Toaster
+                position="bottom-right"
+                toastOptions={{
+                    style: {
+                        background: 'var(--surface)',
+                        color: 'var(--text)',
+                        border: '1px solid var(--line-strong)',
+                        fontFamily: 'var(--font-sans)',
+                    },
+                }}
+            />
+            <div className="container">
+                <div className={styles.layout}>
+                    <div>
+                        <SectionTitle
+                            id="contact-title"
+                            index="06"
+                            eyebrow="Contact"
+                            title={<>Let&apos;s build something <span className="serif">reliable</span>.</>}
+                            lede="I'm open to new opportunities and collaborations. Whether it's a role, a project or a question, my inbox is open."
+                        />
 
-                        <div className={styles.contactDetails}>
-                            <ContactItem icon="✉️" label="Email" value="selvakumararu1820@gmail.com" link="mailto:selvakumararu1820@gmail.com" />
-                            <ContactItem icon="📞" label="Phone" value="(+91) 95246 15684" link="tel:(+91) 95246 15684" />
-                            <ContactItem icon="📍" label="Location" value="Tiruchirappalli, Tamil Nadu" />
-                        </div>
-                    </motion.div>
+                        <Reveal group as="ul" className={styles.channels}>
+                            <Reveal.Item as="li" className={styles.channel}>
+                                <span className={styles.channelIcon} aria-hidden="true"><Mail /></span>
+                                <span className={styles.channelBody}>
+                                    <small>Email</small>
+                                    <a href={`mailto:${profileData.email}`}>{profileData.email}</a>
+                                </span>
+                                <button
+                                    type="button"
+                                    className={styles.copy}
+                                    onClick={copyEmail}
+                                    aria-label="Copy email address"
+                                >
+                                    {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+                                </button>
+                            </Reveal.Item>
+                            <Reveal.Item as="li" className={styles.channel}>
+                                <span className={styles.channelIcon} aria-hidden="true"><Phone /></span>
+                                <span className={styles.channelBody}>
+                                    <small>Phone</small>
+                                    <a href={profileData.phoneHref}>{profileData.phoneDisplay}</a>
+                                </span>
+                            </Reveal.Item>
+                            <Reveal.Item as="li" className={styles.channel}>
+                                <span className={styles.channelIcon} aria-hidden="true"><MapPin /></span>
+                                <span className={styles.channelBody}>
+                                    <small>Location</small>
+                                    <span>{profileData.location}</span>
+                                </span>
+                            </Reveal.Item>
+                        </Reveal>
 
-                    <motion.div
-                        variants={fadeIn('left', 'spring', 0.4, 1)}
-                        initial="hidden"
-                        whileInView="show"
-                        viewport={{ once: true }}
-                        className={styles.formSide}
-                    >
-                        <form
-                            onSubmit={sendEmail}
-                            className={`${styles.form} ${success ? styles.successForm : ''}`}
-                        >
-                            <div className={styles.inputGroup}>
-                                <label htmlFor="user_name">Full Name</label>
+                        <Reveal className={styles.profiles}>
+                            <a
+                                href={profileData.linkedin}
+                                onClick={openLinkedIn}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={styles.profileLink}
+                            >
+                                <FaLinkedinIn aria-hidden="true" /> LinkedIn <ArrowUpRight aria-hidden="true" />
+                            </a>
+                            <a
+                                href={profileData.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={styles.profileLink}
+                            >
+                                <FaGithub aria-hidden="true" /> GitHub <ArrowUpRight aria-hidden="true" />
+                            </a>
+                        </Reveal>
+                    </div>
+
+                    <Reveal delay={0.15} className={styles.formCard}>
+                        <form onSubmit={sendEmail} className={styles.form} aria-describedby="form-status">
+                            <h3 className={styles.formTitle}>Send a message</h3>
+                            <div className={styles.field}>
+                                <label htmlFor="user_name">Full name</label>
                                 <input
                                     type="text"
                                     id="user_name"
                                     name="from_name"
+                                    autoComplete="name"
                                     value={formData.from_name}
                                     onChange={handleChange}
-                                    placeholder="ex: Selvakumar Arumugam"
+                                    placeholder="Your name"
                                     required
                                 />
                             </div>
-                            <div className={styles.inputGroup}>
-                                <label htmlFor="user_email">Email Address</label>
+                            <div className={styles.field}>
+                                <label htmlFor="user_email">Email address</label>
                                 <input
                                     type="email"
                                     id="user_email"
                                     name="from_email"
+                                    autoComplete="email"
                                     value={formData.from_email}
                                     onChange={handleChange}
-                                    placeholder="example@email.com"
+                                    placeholder="you@company.com"
                                     required
                                 />
                             </div>
-                            <div className={styles.inputGroup}>
+                            <div className={styles.field}>
                                 <label htmlFor="message">Message</label>
                                 <textarea
                                     id="message"
                                     name="message"
+                                    rows="5"
                                     value={formData.message}
                                     onChange={handleChange}
-                                    rows="5"
-                                    placeholder="Your Message..."
+                                    placeholder="Tell me about the role or project…"
                                     required
-                                ></textarea>
+                                />
                             </div>
 
                             <button
                                 type="submit"
-                                disabled={loading}
-                                className={`${styles.submitBtn} ${loading ? styles.loading : ''}`}
+                                disabled={status === 'sending'}
+                                className={`btn btn-primary ${styles.submit}`}
                             >
-                                {loading ? (
-                                    <span className={styles.btnContent}>
-                                        <span className={styles.spinner}></span> Sending...
-                                    </span>
-                                ) : 'Send Message'}
+                                {status === 'sending' ? (
+                                    <>
+                                        <span className={styles.spinner} aria-hidden="true" /> Sending…
+                                    </>
+                                ) : status === 'success' ? (
+                                    <>
+                                        Message sent <Check aria-hidden="true" />
+                                    </>
+                                ) : (
+                                    <>
+                                        Send message <Send aria-hidden="true" />
+                                    </>
+                                )}
                             </button>
+                            <p id="form-status" className="visually-hidden" aria-live="polite">
+                                {status === 'success' && 'Your message was sent successfully.'}
+                                {status === 'error' && 'Your message could not be sent.'}
+                            </p>
                         </form>
-                    </motion.div>
+                    </Reveal>
                 </div>
             </div>
         </section>

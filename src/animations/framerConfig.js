@@ -40,6 +40,24 @@ export const revealVariant = {
     },
 };
 
+/* ------------------------------------------------------------------
+   Redesign presets: short travel, long soft ease-out, no springs/bounce.
+   Reduced motion is handled globally by <MotionConfig reducedMotion="user">.
+   ------------------------------------------------------------------ */
+export const EASE = [0.22, 1, 0.36, 1];
+
+export const revealUp = {
+    hidden: { opacity: 0, y: 28 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
+};
+
+export const stagger = (staggerChildren = 0.08, delayChildren = 0) => ({
+    hidden: {},
+    show: { transition: { staggerChildren, delayChildren } },
+});
+
+export const inViewOnce = { once: true, amount: 0.2 };
+
 export const tapEffect = {
     tap: { scale: 0.95 },
     hover: { scale: 1.02, transition: { duration: 0.2 } }

@@ -1,102 +1,120 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import styles from './Projects.module.css';
+import { Users, CalendarDays, FileText, ShoppingBag, Receipt, BarChart3, Check } from 'lucide-react';
+import SectionTitle from '../../components/SectionTitle/SectionTitle';
+import Reveal from '../../components/Reveal/Reveal';
 import { projectsData } from '../../data/projectsData';
-import { fadeIn, staggerContainer } from '../../animations/framerConfig';
+import styles from './Projects.module.css';
 
-const ProjectCard = ({ project, index }) => {
-    return (
-        <motion.div
-            variants={fadeIn(index % 2 === 0 ? 'right' : 'left', 'spring', 0.2, 1)}
-            whileTap={{ scale: 0.98 }}
-            className={styles.projectCard}
-        >
-            <div className={styles.projectContent}>
-                <span className={styles.category}>{project.category}</span>
-                <h3 className={styles.projectTitle}>{project.title}</h3>
-                <p className={styles.description}>{project.description}</p>
-                <div className={styles.tagContainer}>
-                    {project.tags.map(tag => (
-                        <span key={tag} className={styles.tag}>{tag}</span>
-                    ))}
-                </div>
-            </div>
-
-            <div className={styles.projectVisual} style={{ background: project.color + '10' }}>
-                <span className={styles.iconOverlay}>{project.icon}</span>
-            </div>
-        </motion.div>
-    );
+const moduleIcons = {
+    Customers: Users,
+    Bookings: CalendarDays,
+    Quotations: FileText,
+    Orders: ShoppingBag,
+    Invoices: Receipt,
+    Reports: BarChart3,
 };
 
-const Projects = () => {
+// Cursor-following spotlight: writes CSS vars, no React state.
+const trackPointer = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+};
+
+const PhoneMock = ({ modules }) => (
+    <div className={styles.phone} aria-hidden="true">
+        <div className={styles.phoneNotch} />
+        <div className={styles.phoneScreen}>
+            <div className={styles.appBar}>
+                <span className={styles.appDot} />
+                <span>StudioMart</span>
+            </div>
+            <ul className={styles.moduleList}>
+                {modules.map((m) => {
+                    const Icon = moduleIcons[m] ?? FileText;
+                    return (
+                        <li key={m}>
+                            <span className={styles.moduleIcon}><Icon /></span>
+                            {m}
+                        </li>
+                    );
+                })}
+            </ul>
+        </div>
+    </div>
+);
+
+const ProjectBody = ({ project, index }) => (
+    <div className={styles.body}>
+        <div className={styles.topline}>
+            <span className={styles.num}>{String(index + 1).padStart(2, '0')}</span>
+            <span className={styles.context}>{project.context}</span>
+        </div>
+
+        <p className={styles.category}>{project.category}</p>
+        <h3 className={styles.title}>{project.title}</h3>
+        <p className={styles.role}>
+            Role · <span>{project.role}</span>
+        </p>
+        <p className={styles.desc}>{project.description}</p>
+
+        <ul className={styles.highlights}>
+            {project.highlights.map((h) => (
+                <li key={h}>
+                    <Check aria-hidden="true" />
+                    {h}
+                </li>
+            ))}
+        </ul>
+
+        <div className={styles.footer}>
+            <ul className={styles.stack} aria-label="Technologies used">
+                {project.stack.map((t) => (
+                    <li key={t} className="chip">{t}</li>
+                ))}
+            </ul>
+            <p className={styles.metric}>
+                <strong>{project.metric.value}</strong>
+                <span>{project.metric.label}</span>
+            </p>
+        </div>
+    </div>
+);
+
+const ProjectsSection = () => {
+    const featured = projectsData.find((p) => p.featured);
+    const rest = projectsData.filter((p) => !p.featured);
+
     return (
-        <section className={`${styles.projects} projects`} id="projects">
-            <div className="section-container">
-                <div className={styles.header}>
-                    <p className={styles.preTitle}>Selected Work</p>
-                    <h2 className={styles.title}>Featured <span>Projects.</span></h2>
-                </div>
+        <section className="section" id="projects" aria-labelledby="projects-title">
+            <div className="container">
+                <SectionTitle
+                    id="projects-title"
+                    index="04"
+                    eyebrow="Selected work"
+                    title={<>Projects with <span className="serif">real users</span>.</>}
+                    lede="Production and academic work, with my role on each project and the scale it runs at."
+                />
 
-                <div className={styles.projectsGrid}>
-                    <div className={styles.groupHeader}>
-                        <h3 className={styles.groupTitle}>Professional Projects</h3>
-                    </div>
-                    {projectsData.filter(p => p.type === 'Professional').map((project, i) => (
-                        <motion.div
-                            key={i}
-                            variants={fadeIn('up', 'spring', i * 0.1, 0.8)}
-                            initial="hidden"
-                            whileInView="show"
-                            viewport={{ once: true }}
-                            className={styles.projectCard}
-                        >
-                            <div className={styles.cardContent}>
-                                <div className={styles.category}>{project.category}</div>
-                                <h3>{project.title}</h3>
-                                <p>{project.description}</p>
-                                <div className={styles.techStack}>
-                                    {project.tags.map((t, idx) => (
-                                        <span key={idx} className={styles.techTag}>{t}</span>
-                                    ))}
-                                </div>
-                                <ul className={styles.impactList}>
-                                    {project.impact.map((point, idx) => (
-                                        <li key={idx}>{point}</li>
-                                    ))}
-                                </ul>
+                <div className={styles.grid}>
+                    {featured && (
+                        <Reveal as="article" className={`${styles.card} ${styles.featured}`} onPointerMove={trackPointer}>
+                            <ProjectBody project={featured} index={0} />
+                            <div className={styles.visual}>
+                                <PhoneMock modules={featured.modules} />
                             </div>
-                        </motion.div>
-                    ))}
+                        </Reveal>
+                    )}
 
-                    <div className={styles.groupHeader} style={{ marginTop: '40px' }}>
-                        <h3 className={styles.groupTitle}>Academic & Research Projects</h3>
-                    </div>
-                    {projectsData.filter(p => p.type !== 'Professional').map((project, i) => (
-                        <motion.div
-                            key={i}
-                            variants={fadeIn('up', 'spring', i * 0.1, 0.8)}
-                            initial="hidden"
-                            whileInView="show"
-                            viewport={{ once: true }}
-                            className={styles.projectCard}
+                    {rest.map((project, i) => (
+                        <Reveal
+                            as="article"
+                            key={project.id}
+                            delay={i * 0.1}
+                            className={styles.card}
+                            onPointerMove={trackPointer}
                         >
-                            <div className={styles.cardContent}>
-                                <div className={styles.category}>{project.category}</div>
-                                <h3>{project.title}</h3>
-                                <p>{project.description}</p>
-                                <div className={styles.techStack}>
-                                    {project.tags.map((t, idx) => (
-                                        <span key={idx} className={styles.techTag}>{t}</span>
-                                    ))}
-                                </div>
-                                <ul className={styles.impactList}>
-                                    {project.impact.map((point, idx) => (
-                                        <li key={idx}>{point}</li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </motion.div>
+                            <ProjectBody project={project} index={i + 1} />
+                        </Reveal>
                     ))}
                 </div>
             </div>
@@ -104,6 +122,4 @@ const Projects = () => {
     );
 };
 
-
-
-export default Projects;
+export default ProjectsSection;
